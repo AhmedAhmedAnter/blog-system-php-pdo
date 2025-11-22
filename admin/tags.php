@@ -92,9 +92,9 @@ $tags = $pdo->query("SELECT * FROM tags ORDER BY id DESC")->fetchAll();
                         </tr>
                     </thead>
                     <tbody>
-                        <?php foreach ($tags as $tag): ?>
+                        <?php $count = 1; foreach ($tags as $tag): ?>
                         <tr>
-                            <td><?php echo $tag['id']; ?></td>
+                            <td><?php echo $count++; ?></td>
                             <td><?php echo htmlspecialchars($tag['name']); ?></td>
                             <td><?php echo htmlspecialchars($tag['slug']); ?></td>
                             <td>

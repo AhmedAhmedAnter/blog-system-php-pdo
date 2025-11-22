@@ -92,9 +92,9 @@ $categories = $pdo->query("SELECT * FROM categories ORDER BY id DESC")->fetchAll
                         </tr>
                     </thead>
                     <tbody>
-                        <?php foreach ($categories as $category): ?>
+                        <?php $count = 1; foreach ($categories as $category): ?>
                         <tr>
-                            <td><?php echo $category['id']; ?></td>
+                            <td><?php echo $count++; ?></td>
                             <td><?php echo htmlspecialchars($category['name']); ?></td>
                             <td><?php echo htmlspecialchars($category['slug']); ?></td>
                             <td>

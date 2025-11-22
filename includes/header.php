@@ -213,6 +213,65 @@
             background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
             color: #fff;
         }
+        
+        /* Responsive Navbar Styles */
+        @media (max-width: 992px) {
+            .navbar-brand {
+                font-size: 1.25rem;
+            }
+            
+            .nav-link {
+                margin: 0.25rem 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0.75rem 0;
+            }
+            
+            .navbar-brand {
+                font-size: 1.15rem;
+            }
+            
+            .navbar-collapse {
+                background: rgba(99, 102, 241, 0.95);
+                backdrop-filter: blur(10px);
+                margin: 1rem -1rem -0.75rem;
+                padding: 1rem;
+                border-radius: 0 0 12px 12px;
+            }
+            
+            .nav-link {
+                padding: 0.75rem 1rem !important;
+                margin: 0.25rem 0;
+                border-radius: 8px;
+            }
+            
+            .nav-link:hover {
+                background: rgba(255, 255, 255, 0.1);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .navbar-brand {
+                font-size: 1rem;
+            }
+            
+            .navbar-brand i {
+                font-size: 0.9rem;
+            }
+            
+            .nav-link {
+                font-size: 0.9rem;
+                padding: 0.6rem 0.85rem !important;
+            }
+            
+            .navbar-toggler {
+                padding: 0.5rem;
+                font-size: 1rem;
+            }
+        }
     </style>
 </head>
 <body>

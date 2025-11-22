@@ -47,12 +47,12 @@ $comments = $stmt->fetchAll();
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach ($comments as $comment): ?>
+                    <?php $count = 1; foreach ($comments as $comment): ?>
                     <tr>
-                        <td><?php echo $comment['id']; ?></td>
+                        <td><?php echo $count++; ?></td>
                         <td><?php echo htmlspecialchars($comment['username']); ?></td>
-                        <td><?php echo htmlspecialchars(substr($comment['content'], 0, 50)) . '...'; ?></td>
-                        <td><?php echo htmlspecialchars(substr($comment['post_title'], 0, 30)) . '...'; ?></td>
+                        <td title="<?php echo htmlspecialchars($comment['content']); ?>"><?php echo htmlspecialchars(substr($comment['content'], 0, 10)) . (strlen($comment['content']) > 10 ? '...' : ''); ?></td>
+                        <td title="<?php echo htmlspecialchars($comment['post_title']); ?>"><?php echo htmlspecialchars(substr($comment['post_title'], 0, 10)) . (strlen($comment['post_title']) > 10 ? '...' : ''); ?></td>
                         <td>
                             <?php 
                             $badge_class = match($comment['status']) {

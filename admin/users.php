@@ -45,9 +45,11 @@ $users = $pdo->query("SELECT * FROM users ORDER BY created_at DESC")->fetchAll()
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach ($users as $user): ?>
+                    <?php 
+                    $count = 1;
+                    foreach ($users as $user): ?>
                     <tr>
-                        <td><?php echo $user['id']; ?></td>
+                        <td><?php echo $count++; ?></td>
                         <td><?php echo htmlspecialchars($user['username']); ?></td>
                         <td><?php echo htmlspecialchars($user['email']); ?></td>
                         <td>

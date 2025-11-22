@@ -45,7 +45,8 @@
 }
 
 /* Like/Dislike Buttons */
-.btn-like, .btn-dislike {
+.btn-like,
+.btn-dislike {
     border-radius: 12px !important;
     padding: 0.75rem 1.5rem !important;
     font-weight: 600 !important;
@@ -205,6 +206,11 @@
     vertical-align: middle;
 }
 
+/* Tooltip styling for truncated text */
+.table tbody td[title] {
+    cursor: help;
+}
+
 /* Action Buttons */
 .btn-sm {
     padding: 0.5rem 0.75rem !important;
@@ -296,6 +302,7 @@ input[type="file"].form-control::file-selector-button:hover {
         opacity: 0;
         transform: translateY(30px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -319,21 +326,289 @@ input[type="file"].form-control::file-selector-button:hover {
     margin-top: 1rem;
 }
 
-/* Responsive */
+/* Responsive Styles */
+
+/* Medium Laptops and Below (1200px) */
+@media (max-width: 1200px) {
+    .stat-card h3 {
+        font-size: 2.25rem;
+    }
+
+    .stat-card i {
+        font-size: 2.75rem;
+    }
+
+    .stat-card {
+        padding: 1.35rem;
+    }
+}
+
+/* Large Tablets and Below (992px) */
+@media (max-width: 992px) {
+    .stat-card h3 {
+        font-size: 2rem;
+    }
+
+    .stat-card i {
+        font-size: 2.5rem;
+    }
+
+    /* Card layouts for medium screens */
+    .row>.col-md-4 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .row>.col-md-8 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        margin-top: 1.5rem;
+    }
+}
+
+/* Tablets and Below (768px) */
 @media (max-width: 768px) {
+
+    /* Typography */
     .post-detail-header h1 {
         font-size: 1.75rem;
     }
-    
+
+    h1 {
+        font-size: 2rem !important;
+    }
+
+    h2 {
+        font-size: 1.5rem !important;
+    }
+
+    /* Post Meta */
     .post-meta {
         gap: 1rem;
+        flex-direction: column;
     }
-    
+
+    /* Stat Cards */
     .stat-card {
         margin-bottom: 1rem;
     }
-    
+
+    .stat-card h3 {
+        font-size: 1.75rem;
+    }
+
+    .stat-card i {
+        font-size: 2rem;
+    }
+
+    /* Admin Sidebar */
     .admin-sidebar {
         min-height: auto;
+    }
+
+    /* Tables - Better Horizontal Scroll */
+    .table-responsive {
+        border-radius: 12px;
+        box-shadow: inset 0 0 0 1px #e5e7eb;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table {
+        min-width: 800px;
+    }
+
+    /* Table Action Buttons - Stack Vertically */
+    .table tbody td:last-child {
+        white-space: nowrap;
+    }
+
+    .table .btn-sm {
+        margin: 0.125rem;
+        display: inline-block;
+    }
+
+    /* Forms in Tables */
+    .table .form-select-sm {
+        min-width: 100px;
+        font-size: 0.8rem;
+    }
+
+    /* Cards */
+    .card-body {
+        padding: 1.25rem !important;
+    }
+
+    /* Login Card */
+    .login-card {
+        padding: 2rem;
+    }
+
+    /* Pagination */
+    .pagination {
+        flex-wrap: wrap;
+        gap: 0.25rem !important;
+    }
+
+    .page-link {
+        padding: 0.4rem 0.75rem !important;
+        font-size: 0.9rem !important;
+    }
+}
+
+/* Mobile Phones (576px and below) */
+@media (max-width: 576px) {
+
+    /* Typography */
+    .post-detail-header h1 {
+        font-size: 1.5rem;
+    }
+
+    h1 {
+        font-size: 1.75rem !important;
+    }
+
+    h2 {
+        font-size: 1.25rem !important;
+    }
+
+    .post-content {
+        font-size: 1rem;
+        padding: 1.5rem;
+    }
+
+    /* Stat Cards */
+    .stat-card {
+        padding: 1.25rem;
+    }
+
+    .stat-card h3 {
+        font-size: 1.5rem;
+    }
+
+    .stat-card p {
+        font-size: 0.75rem;
+    }
+
+    .stat-card i {
+        font-size: 1.5rem;
+        right: 1rem;
+    }
+
+    /* Buttons */
+    .btn {
+        padding: 0.6rem 1.25rem !important;
+        font-size: 0.9rem !important;
+    }
+
+    .btn-sm {
+        padding: 0.4rem 0.6rem !important;
+        font-size: 0.8rem !important;
+    }
+
+    .btn-like,
+    .btn-dislike {
+        padding: 0.6rem 1.25rem !important;
+        font-size: 0.9rem !important;
+        display: block;
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Cards */
+    .card {
+        margin-bottom: 1.5rem;
+    }
+
+    .card-body {
+        padding: 1rem !important;
+    }
+
+    .card-header {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    /* Login Card */
+    .login-card {
+        padding: 1.5rem;
+        max-width: 100%;
+    }
+
+    .login-card h2 {
+        font-size: 1.5rem;
+    }
+
+    /* Tables */
+    .table {
+        font-size: 0.85rem;
+        min-width: 700px;
+    }
+
+    .table thead th {
+        padding: 0.75rem 0.5rem;
+        font-size: 0.75rem;
+    }
+
+    .table tbody td {
+        padding: 0.75rem 0.5rem;
+    }
+
+    /* Action Buttons in Tables */
+    .table .btn-sm {
+        padding: 0.35rem 0.5rem !important;
+        font-size: 0.75rem !important;
+        margin: 0.1rem;
+    }
+
+    .table .btn-sm i {
+        font-size: 0.75rem;
+    }
+
+    /* Badges */
+    .badge {
+        padding: 0.35rem 0.75rem;
+        font-size: 0.75rem;
+    }
+
+    /* Pagination */
+    .pagination .page-link {
+        padding: 0.35rem 0.6rem !important;
+        font-size: 0.85rem !important;
+        min-width: 38px !important;
+    }
+
+    /* Comment Cards */
+    .comment-card {
+        margin-bottom: 1rem;
+    }
+
+    .comment-author {
+        font-size: 1rem;
+    }
+
+    .comment-body {
+        font-size: 0.9rem;
+    }
+
+    /* Post Meta Info */
+    .post-meta span {
+        font-size: 0.85rem !important;
+    }
+
+    /* Form Controls */
+    .form-control,
+    .form-select {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.85rem;
+    }
+
+    .form-label {
+        font-size: 0.9rem;
+    }
+
+    /* Alert Messages */
+    .alert {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
     }
 }

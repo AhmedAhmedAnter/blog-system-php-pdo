@@ -23,18 +23,121 @@ if (isset($_POST['delete_id'])) {
     echo "<div class='alert alert-success'>Post and associated image deleted successfully!</div>";
 }
 
+// Sorting and Filtering
+$sort_by = isset($_GET['sort']) ? $_GET['sort'] : 'created_at';
+$sort_order = isset($_GET['order']) ? $_GET['order'] : 'DESC';
+$filter_category = isset($_GET['category']) ? $_GET['category'] : '';
+$filter_author = isset($_GET['author']) ? $_GET['author'] : '';
+$filter_status = isset($_GET['status']) ? $_GET['status'] : '';
+
+// Validate sort column
+$allowed_sorts = ['title', 'views', 'created_at'];
+if (!in_array($sort_by, $allowed_sorts)) {
+    $sort_by = 'created_at';
+}
+
+// Validate sort order
+$sort_order = ($sort_order === 'ASC') ? 'ASC' : 'DESC';
+
+// Build WHERE clause
+$where_conditions = [];
+$params = [];
+
+if ($filter_category !== '') {
+    $where_conditions[] = "posts.category_id = ?";
+    $params[] = $filter_category;
+}
+
+if ($filter_author !== '') {
+    $where_conditions[] = "posts.user_id = ?";
+    $params[] = $filter_author;
+}
+
+if ($filter_status !== '') {
+    $where_conditions[] = "posts.published = ?";
+    $params[] = ($filter_status === 'published') ? 1 : 0;
+}
+
+$where_clause = !empty($where_conditions) ? 'WHERE ' . implode(' AND ', $where_conditions) : '';
+
 // Fetch Posts
-$stmt = $pdo->query("SELECT posts.*, users.username, categories.name as category_name 
-                     FROM posts 
-                     LEFT JOIN users ON posts.user_id = users.id 
-                     LEFT JOIN categories ON posts.category_id = categories.id 
-                     ORDER BY posts.created_at DESC");
+$sql = "SELECT posts.*, users.username, categories.name as category_name 
+        FROM posts 
+        LEFT JOIN users ON posts.user_id = users.id 
+        LEFT JOIN categories ON posts.category_id = categories.id 
+        $where_clause
+        ORDER BY posts.$sort_by $sort_order";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute($params);
 $posts = $stmt->fetchAll();
+
+// Fetch categories for filter dropdown
+$categories = $pdo->query("SELECT id, name FROM categories ORDER BY name")->fetchAll();
+
+// Fetch authors for filter dropdown
+$authors = $pdo->query("SELECT id, username FROM users ORDER BY username")->fetchAll();
 ?>
 
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h2>Manage Posts</h2>
     <a href="post_create.php" class="btn btn-primary"><i class="fas fa-plus"></i> Add New Post</a>
+</div>
+
+<!-- Sorting and Filtering Controls -->
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="GET" action="posts.php" class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label fw-bold">Sort By</label>
+                <select name="sort" class="form-select">
+                    <option value="created_at" <?php echo $sort_by === 'created_at' ? 'selected' : ''; ?>>Date</option>
+                    <option value="title" <?php echo $sort_by === 'title' ? 'selected' : ''; ?>>Title</option>
+                    <option value="views" <?php echo $sort_by === 'views' ? 'selected' : ''; ?>>Views</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label fw-bold">Order</label>
+                <select name="order" class="form-select">
+                    <option value="DESC" <?php echo $sort_order === 'DESC' ? 'selected' : ''; ?>>Descending</option>
+                    <option value="ASC" <?php echo $sort_order === 'ASC' ? 'selected' : ''; ?>>Ascending</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label fw-bold">Category</label>
+                <select name="category" class="form-select">
+                    <option value="">All Categories</option>
+                    <?php foreach ($categories as $cat): ?>
+                        <option value="<?php echo $cat['id']; ?>" <?php echo $filter_category == $cat['id'] ? 'selected' : ''; ?>>
+                            <?php echo htmlspecialchars($cat['name']); ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label fw-bold">Author</label>
+                <select name="author" class="form-select">
+                    <option value="">All Authors</option>
+                    <?php foreach ($authors as $author): ?>
+                        <option value="<?php echo $author['id']; ?>" <?php echo $filter_author == $author['id'] ? 'selected' : ''; ?>>
+                            <?php echo htmlspecialchars($author['username']); ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label fw-bold">Status</label>
+                <select name="status" class="form-select">
+                    <option value="">All Status</option>
+                    <option value="published" <?php echo $filter_status === 'published' ? 'selected' : ''; ?>>Published</option>
+                    <option value="draft" <?php echo $filter_status === 'draft' ? 'selected' : ''; ?>>Draft</option>
+                </select>
+            </div>
+            <div class="col-md-1 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100"><i class="fas fa-filter"></i></button>
+            </div>
+        </form>
+    </div>
 </div>
 
 <div class="card">
@@ -54,11 +157,11 @@ $posts = $stmt->fetchAll();
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach ($posts as $post): ?>
+                    <?php $count = 1; foreach ($posts as $post): ?>
                     <tr>
-                        <td><?php echo $post['id']; ?></td>
-                        <td>
-                            <?php echo htmlspecialchars(substr($post['title'], 0, 50)) . (strlen($post['title']) > 50 ? '...' : ''); ?>
+                        <td><?php echo $count++; ?></td>
+                        <td title="<?php echo htmlspecialchars($post['title']); ?>">
+                            <?php echo htmlspecialchars(substr($post['title'], 0, 10)) . (strlen($post['title']) > 10 ? '...' : ''); ?>
                         </td>
                         <td><?php echo htmlspecialchars($post['category_name'] ?? 'Uncategorized'); ?></td>
                         <td><?php echo htmlspecialchars($post['username']); ?></td>

@@ -18,7 +18,7 @@ A feature-rich, responsive blog system built with PHP, MySQL, and Bootstrap 5. P
 - 🔍 **Search & Filter** - Search posts by title/content, filter by category or tag
 - 💬 **Comments System** - Engage with readers through moderated comments
 - 👍 **Like/Dislike System** - Interactive feedback on posts
-- 📱 **Responsive Design** - Works perfectly on all devices
+- 📱 **Fully Responsive** - Perfect experience on desktop, tablet, and mobile (1920px to 375px)
 - 📊 **View Counter** - Track post popularity
 - ✨ **Smooth Animations** - Hover effects and transitions throughout
 
@@ -26,13 +26,19 @@ A feature-rich, responsive blog system built with PHP, MySQL, and Bootstrap 5. P
 - 🎛️ **Modern Dashboard** - Beautiful gradient stat cards with icons
 - ⚙️ **Blog Settings** - Dynamic blog name configuration
 - ✍️ **Post Management** - Full CRUD operations for posts
-- 🏷️ **Categories & Tags** - Organize content efficiently
+- 🔍 **Advanced Sorting** - Sort posts by title, views, or date
+- � **Smart Filtering** - Filter posts by category, author, or status
+- �🏷️ **Categories & Tags** - Organize content efficiently
 - 👥 **User Management** - Control user accounts and roles
 - 💬 **Comment Moderation** - Approve, reject, or mark as spam
 - 🖼️ **Image Upload** - Easy-to-use image upload with validation (JPG, PNG, GIF, WebP)
 - 👁️ **Quick Preview** - View posts directly from admin panel
 - 🗑️ **Smart Deletion** - Automatically cleans up images when deleting posts
-- 🎨 **Professional Sidebar** - Modern gradient sidebar with smooth animations
+- 🎨 **Enhanced Sidebar** - Modern UI with smooth animations and hover effects
+- 🚪 **Header Logout** - Convenient logout button in top navbar
+- 💡 **Tooltips** - Hover over truncated text to see full content
+- 📱 **Fully Responsive** - Optimized for desktop, tablet, and mobile devices
+- 🔢 **Row Numbering** - Sequential numbering in all admin tables
 
 ---
 
@@ -421,7 +427,43 @@ If you encounter any issues or have questions:
 
 ## 🔄 Version History
 
-### v2.0.0 (Current)
+### v3.0.0 (Current)
+- ✨ **Fully Responsive Design** - Comprehensive mobile-first responsive design
+  - 4 breakpoints: 1200px, 992px, 768px, 576px
+  - Optimized for all devices from large desktops to mobile phones
+  - Mobile sidebar with toggle and overlay
+  - Horizontal scrolling tables on mobile
+  - Responsive typography and spacing
+- 🔍 **Advanced Sorting & Filtering** - Sort and filter posts in admin panel
+  - Sort by: Title, Views, Date (ascending/descending)
+  - Filter by: Category, Author, Status
+  - Combine multiple filters
+- 💡 **Smart Tooltips** - Hover over truncated text to see full content
+  - 10-character truncation with "..." for better mobile display
+  - Full text visible on hover
+  - Help cursor indicator
+- 🎨 **Enhanced Sidebar UI** - Modern sidebar with improved visual design
+  - Smooth hover effects with gradient overlays
+  - Rounded corners and box shadows
+  - Better active state indicators
+  - Improved spacing and typography
+- 🚪 **Header Logout Button** - Moved logout to top navbar for better UX
+  - Easily accessible from any page
+  - Modern danger button styling
+  - Better mobile accessibility
+- 🔢 **Sequential Row Numbering** - All admin tables now use sequential numbering
+  - Consistent numbering across all pages
+  - Better user experience
+- 📊 **Improved Tables** - Better table responsiveness and usability
+  - Compact styling for medium screens
+  - Horizontal scroll on mobile
+  - Action buttons optimized for touch
+- 🎯 **Better Admin UX** - Multiple improvements to admin panel
+  - Improved form layouts
+  - Better button placement
+  - Enhanced visual feedback
+
+### v2.0.0
 - ✨ **Modern UI Redesign** - Complete visual overhaul
 - 🎨 **Gradient Design System** - Professional color scheme
 - 🔧 **Settings System** - Dynamic blog name configuration
